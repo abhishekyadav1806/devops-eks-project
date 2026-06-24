@@ -5,7 +5,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build-and-push:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,3 +31,12 @@ jobs:
 
       - name: Push Docker image
         run: docker push 613649367839.dkr.ecr.eu-west-2.amazonaws.com/devops-app:latest
+
+      - name: Update kubeconfig
+        run: aws eks update-kubeconfig --region eu-west-2 --name demo-eks-cluster
+
+      - name: Deploy to Kubernetes
+        run: kubectl apply -f deployment.yaml
+
+      - name: Expose Service
+        run: kubectl apply -f service.yaml
